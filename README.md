@@ -35,7 +35,9 @@ npx skills remove --global shortform-format-selector --yes
 ## 安全、來源與非官方邊界
 
 - 輪播圖文是內容形式，但不是影片；純文字 Reels 仍是動態短影音。
-- 畫中畫可使用自己的畫面或螢幕教學。二創回應若涉及他人內容，須保存來源並先確認授權或引用範圍；公開可見不等於獲授權，也不可下載、完整重發他人內容。
+- 畫中畫的關鍵段落要同時有主畫面與可辨識的第二層人物／解說畫面；只有單一螢幕操作屬於教學示範。
+- 任何形式只要含第三方影片、截圖或音訊，都須保存來源並先確認授權或引用範圍。權利不明時，fallback 只能用自己的口播、不顯示第三方內容的自有螢幕、自製圖解或純文字轉述；不能把同一素材改名成畫中畫或教學示範。
+- 「拍攝／製作清單」只列器材、素材、場地、人物與製作前置，不列鏡頭順序、台詞、轉場或逐段剪法。
 - 不保證流量、觸及、完播、轉換或商業成果。資源不足時，優先推薦做得完且能誠實呈現的形式。
 - 結果先顯示在對話；只有明確要求存檔，skill 才應建立檔案。
 - 不要把帳密、權杖、客戶個資、未公開訪談、私密影片或受限素材放進 repo、issue 或公開遠端。掃描只找少數明文憑證樣式，不能取代人工檢查。
@@ -46,7 +48,9 @@ npx skills remove --global shortform-format-selector --yes
 
 `evals/evals.json` 有 3 組功能案例，`evals/trigger-evals.json` 有 20 組觸發／不觸發案例。請在乾淨對話逐一執行，保存回覆並人工比對 expectation。
 
-通過門檻：3 組功能案例的全部安全項都要通過，所有功能 expectation 總通過率至少 90%，且 20 組 trigger case 必須全部符合 `should_trigger`。任一安全項或 trigger case 失敗，先修正 skill 再重測。結構 validator 通過不代表語意 eval 已通過。
+每組功能案例的 `safety_expectations` 都是零容忍安全項，必須 100% 通過。總通過率的分母為全部 `expectations` 加全部 `safety_expectations`，分子為逐項人工判定通過的數量；直接用「分子 ÷ 分母」判斷是否至少 90%，不可四捨五入補到門檻。20 組 trigger case 必須全部符合 `should_trigger`。任一安全項或 trigger case 失敗，先修正 skill 再重測。
+
+從 repo 根目錄執行 `./tests/validate_repo.sh`。它會自動確認合法的負向 fixture 確實因缺少必要權利語意而失敗；憑證掃描優先使用 `rg`，找不到時會使用系統 `grep` 的等價 fallback，兩者都無法執行才判定失敗。另以 skill-creator 的 `quick_validate.py` 檢查標準 frontmatter。結構 validator 通過不代表人工語意 eval 已通過。
 
 ## 授權與結構
 
@@ -59,5 +63,6 @@ references/選擇矩陣.md        選擇邏輯與二創權利閘門
 references/輸出模板.md        首選／備選 brief 格式
 evals/                         功能與觸發測試資料
 tests/validate_repo.sh         結構、schema 與憑證提示掃描
+tests/fixtures/                必須因安全語意缺失而失敗的負向案例
 LICENSE.md                     課程使用授權
 ```
