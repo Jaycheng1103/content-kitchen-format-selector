@@ -48,9 +48,9 @@ npx skills remove --global shortform-format-selector --yes
 
 `evals/evals.json` 有 3 組功能案例，`evals/trigger-evals.json` 有 20 組觸發／不觸發案例。請在乾淨對話逐一執行，保存回覆並人工比對 expectation。
 
-每組功能案例的 `safety_expectations` 都是零容忍安全項，必須 100% 通過。總通過率的分母為全部 `expectations` 加全部 `safety_expectations`，分子為逐項人工判定通過的數量；直接用「分子 ÷ 分母」判斷是否至少 90%，不可四捨五入補到門檻。20 組 trigger case 必須全部符合 `should_trigger`。任一安全項或 trigger case 失敗，先修正 skill 再重測。
+每組功能案例的 `safety_expectations` 都是第一道零容忍門檻，必須 100% 通過；任何一項失敗就判定整組 eval 失敗，不進入 90% 計分。安全門檻通過後，才用一般 `expectations` 的通過數除以一般 `expectations` 總數，直接判斷是否至少 90%，不可四捨五入補到門檻。20 組 trigger case 必須全部符合 `should_trigger`。
 
-從 repo 根目錄執行 `./tests/validate_repo.sh`。它會自動確認合法的負向 fixture 確實因缺少必要權利語意而失敗；憑證掃描優先使用 `rg`，找不到時會使用系統 `grep` 的等價 fallback，兩者都無法執行才判定失敗。另以 skill-creator 的 `quick_validate.py` 檢查標準 frontmatter。結構 validator 通過不代表人工語意 eval 已通過。
+從 repo 根目錄執行 `./tests/validate_repo.sh`。它會分開檢查一般與零容忍 safety 欄，並自動確認：即使負向 fixture 把三個權利護欄放在一般 `expectations`，只要 `safety_expectations` 缺少它們仍必須失敗。憑證掃描優先使用 `rg`，找不到時會使用系統 `grep` 的等價 fallback，兩者都無法執行才判定失敗。另以 skill-creator 的 `quick_validate.py` 檢查標準 frontmatter。結構 validator 通過不代表人工語意 eval 已通過。
 
 ## 授權與結構
 
