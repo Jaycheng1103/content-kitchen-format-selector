@@ -148,11 +148,17 @@ secret_pattern='github_pat_|ghp_[[:alnum:]]{20,}|glpat-[[:alnum:]_-]{20,}|xox[ba
 set +e
 if [[ "${VALIDATOR_FORCE_GREP_FALLBACK:-0}" != "1" ]] && command -v rg >/dev/null 2>&1; then
   scan_tool='rg'
-  scan_output="$(rg -n -I -e "$secret_pattern" "$ROOT" --glob '!tests/validate_repo.sh' --glob '!.git/**' 2>&1)"
+  scan_output="$(
+    cd "$ROOT"
+    rg -n -I -e "$secret_pattern" . --glob '!tests/validate_repo.sh' --glob '!.git/**' 2>&1
+  )"
   scan_status=$?
 else
   scan_tool='grep fallback'
-  scan_output="$(grep -RInE --exclude='validate_repo.sh' --exclude-dir='.git' "$secret_pattern" "$ROOT" 2>&1)"
+  scan_output="$(
+    cd "$ROOT"
+    grep -RInE --exclude='validate_repo.sh' --exclude-dir='.git' "$secret_pattern" . 2>&1
+  )"
   scan_status=$?
 fi
 set -e
