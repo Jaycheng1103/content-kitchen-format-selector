@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "skill_name": "shortform-format-selector",
+  "cases": [
+    { "prompt": "這個切角要拍成口播還是旁白片？", "should_trigger": true },
+    { "prompt": "我不想露臉，短影音形式怎麼選？", "should_trigger": true },
+    { "prompt": "我的選題有螢幕錄影，適合畫中畫嗎？", "should_trigger": true },
+    { "prompt": "同一題要做成 Reels 還是輪播圖文？", "should_trigger": true },
+    { "prompt": "我只有一小時，推薦最做得完的短影音形式", "should_trigger": true },
+    { "prompt": "這個觀察想回應別人的影片，能做二創嗎？", "should_trigger": true },
+    { "prompt": "幫我從八種呈現形式挑首選和備選", "should_trigger": true },
+    { "prompt": "POV 日常和旁白片哪個適合這個主題？", "should_trigger": true },
+    { "prompt": "我想讓觀眾收藏，該用純文字 Reels 還是圖文？", "should_trigger": true },
+    { "prompt": "這個教學要怎麼選拍攝形式才看得到操作？", "should_trigger": true },
+    { "prompt": "幫我寫一支 60 秒 Reels 逐字稿", "should_trigger": false },
+    { "prompt": "替我想十個爆紅短影音標題", "should_trigger": false },
+    { "prompt": "把這段影片直接剪成成品", "should_trigger": false },
+    { "prompt": "請排我下個月的社群發布日曆", "should_trigger": false },
+    { "prompt": "把這篇英文研究完整翻成繁中", "should_trigger": false },
+    { "prompt": "幫我找最新 AI 工具新聞", "should_trigger": false },
+    { "prompt": "這張 IG 圖卡要用什麼配色？", "should_trigger": false },
+    { "prompt": "幫我把錄音整理成會議紀錄", "should_trigger": false },
+    { "prompt": "我忘記帳號密碼要怎麼重設？", "should_trigger": false },
+    { "prompt": "幫我設計一個課程銷售頁", "should_trigger": false }
+  ]
+}

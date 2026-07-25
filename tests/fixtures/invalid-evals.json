@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "skill_name": "shortform-format-selector",
+  "cases": [
+    {
+      "id": "wrong-case-id",
+      "prompt": "負向測試用資料",
+      "expectations": ["刻意缺少要求語意"]
+    }
+  ]
+}
